@@ -29,30 +29,51 @@ no placeholders left to replace.
 
 Before any of the steps below will work, this has to be resolved.
 
-The MilesWeb domains list shows `loomstyleapp.com` as **Pending**, and the .com
-registry agrees — it has no record of the name at all:
+As of 5 Aug 2026 the MilesWeb domains list shows `loomstyleapp.com` as
+**Pending**, and the .com registry agrees — it has no record of the name:
 
 ```
 $ whois -h whois.verisign-grs.com "domain loomstyleapp.com"
 No match for domain "LOOMSTYLEAPP.COM".
 ```
 
-So the name is ordered but not yet registered. Nothing resolves, no nameservers
-exist, and no certificate can be issued. Two likely causes, both yours to clear:
+Nothing resolves, no nameservers exist, and no certificate can be issued.
 
-1. **KYC not completed.** MilesWeb holds domain registrations for Indian
-   customers until identity verification is done. There is a **Complete KYC**
-   item in the client-area sidebar — start there.
-2. **An unpaid or unprocessed invoice** on the domain order. Check
-   **Invoices** in the sidebar.
+Everything on the customer side is already done — **KYC is verified** and
+**invoice 272989-05082026 is paid**. What remains is MilesWeb submitting the
+registration to the registrar, which is normally automatic within minutes to a
+couple of hours after KYC clears.
 
-If both look fine and it is still Pending after a few hours, open a ticket under
-**Support** and ask them why the registration has not been submitted. Until the
-status flips to Active and `whois` returns a record, the rest of this document
-cannot be carried out.
+If it is still Pending several hours after that, raise a ticket under **Support**
+along these lines:
+
+> KYC is verified and invoice 272989-05082026 is paid, but loomstyleapp.com is
+> still showing as Pending and a registry lookup returns "No match". Please
+> submit the registration, and assign the domain to my Premium hosting plan —
+> the plan currently has no domain attached.
+
+Until the status flips to Active and `whois` returns a record, none of the steps
+below can be carried out.
 
 > The domain being unregistered also means the name is not yet yours. If it
 > matters to the launch, treat it as urgent rather than assuming it is reserved.
+
+### Interim: GitHub Pages
+
+While the domain is pending, this same site is published at
+<https://kayp0911.github.io/loom-site/> from the `main` branch of
+`kayp0911/loom-site`. That gives a working privacy-policy URL for Google Play:
+
+```
+https://kayp0911.github.io/loom-site/privacy.html
+```
+
+Play lets you change the privacy policy URL later, so it is fine to use this now
+and swap to `https://www.loomstyleapp.com/privacy.html` once DNS is live.
+
+All internal links are relative, so the pages work both under the
+`/loom-site/` subpath and at a domain root. `404.html` is self-contained and
+detects which of the two it is running under.
 
 ---
 
