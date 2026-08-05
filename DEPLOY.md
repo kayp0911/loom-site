@@ -92,14 +92,21 @@ Once the domain goes Active, it needs to use MilesWeb's nameservers so the
 hosting account answers for it.
 
 1. Client area → **Domains** → **My Domain** → **Manage** → **Nameservers**.
-2. Choose **Use default nameservers**, or enter the pair shown in your hosting
-   welcome email (they look like `ns1.milesweb.in` / `ns2.milesweb.in` — use the
-   ones MilesWeb gave you, not these from memory).
-3. In cPanel → **Domains**, make sure `loomstyleapp.com` is the primary domain on
-   the Premium plan. Right now the hosting account shows **no domain assigned**
-   (the services list displays a dash where the domain should be), so this step
-   is required, not optional. If you cannot set it yourself, a support ticket
-   asking them to assign `loomstyleapp.com` to the Premium plan will do it.
+2. Set all three to the nameservers your Premium plan is on (these are shown on
+   the client-area dashboard, on the hosting card):
+
+   ```
+   odin.mydnsvault.com
+   neon.mydnsvault.com
+   luna.mydnsvault.com
+   ```
+
+3. Attach the domain to the hosting. The Premium plan currently has **no domain
+   assigned** — the hosting card shows a dash, and the dashboard says "No active
+   domains found". Use the **Add Domain** button on that card, or cPanel →
+   **Domains**, and set `loomstyleapp.com` as the primary domain. If neither
+   works, a support ticket asking them to assign `loomstyleapp.com` to the
+   Premium plan will do it.
 
 Because the domain and hosting are with the same provider, you should not need
 to create A records by hand. If you ever move hosting, the record set is:
