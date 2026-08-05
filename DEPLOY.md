@@ -1,7 +1,11 @@
 # LOOM website — deployment
 
-Static HTML, CSS and one small JavaScript file. No build step, no framework, no
-dependencies to install. Whatever is in this folder is the website.
+Static HTML, CSS and one small JavaScript file. No build step, no framework,
+nothing to install. Whatever is in this folder is the website.
+
+**Domain:** `loomstyleapp.com` (registered through MilesWeb)
+**Hosting:** MilesWeb "Premium" shared hosting, cPanel, paid to 5 Oct 2029
+**Primary host:** `www.loomstyleapp.com` — the bare domain redirects to it
 
 ```
 index.html          landing page
@@ -16,206 +20,218 @@ img/                app screenshots and artwork
 robots.txt, sitemap.xml, .nojekyll
 ```
 
----
-
-## 1. Before you upload: replace the domain placeholder
-
-Every page carries `https://www.YOUR-DOMAIN.in` in its canonical URL, its
-Open Graph tags, `robots.txt` and `sitemap.xml`. Nothing breaks if you forget,
-but search results and link previews will point at a domain that does not exist.
-
-From this folder, with your real domain:
-
-```bash
-grep -rl 'YOUR-DOMAIN.in' . --include='*.html' --include='*.txt' --include='*.xml' | xargs sed -i '' 's/YOUR-DOMAIN\.in/yourdomain.in/g'
-```
-
-Then check nothing was missed:
-
-```bash
-grep -rn 'YOUR-DOMAIN' . || echo "all replaced"
-```
-
-Keep the `www.` — see section 3.
+All URLs in the pages already point at `https://www.loomstyleapp.com`. There are
+no placeholders left to replace.
 
 ---
 
-## 2. Upload
+## 0. Blocked first: the domain is not registered yet
 
-You have not told me which host you bought, so here are the three that fit this
-kind of site. Pick the one that matches.
+Before any of the steps below will work, this has to be resolved.
 
-### cPanel (most Indian shared hosting: Hostinger, BigRock, Bluehost India)
+The MilesWeb domains list shows `loomstyleapp.com` as **Pending**, and the .com
+registry agrees — it has no record of the name at all:
 
-1. Log in to cPanel → **File Manager** → open `public_html`.
-2. Delete anything already there that you do not want (usually a `default.html`
-   or a parking page).
-3. Zip this whole folder on your Mac (select the contents, not the folder
-   itself → right-click → Compress), upload the zip into `public_html`, then
-   **Extract** it there.
-4. Confirm `public_html/index.html` exists — not `public_html/LOOM_Website/index.html`.
-   If you get the nested version, move the files up one level.
-5. In cPanel → **SSL/TLS Status**, run AutoSSL so both `yourdomain.in` and
-   `www.yourdomain.in` get certificates.
-
-### VPS with nginx
-
-```bash
-sudo mkdir -p /var/www/loom
-sudo rsync -av --delete ./ /var/www/loom/ --exclude DEPLOY.md --exclude .git
-sudo chown -R www-data:www-data /var/www/loom
+```
+$ whois -h whois.verisign-grs.com "domain loomstyleapp.com"
+No match for domain "LOOMSTYLEAPP.COM".
 ```
 
-Server block:
+So the name is ordered but not yet registered. Nothing resolves, no nameservers
+exist, and no certificate can be issued. Two likely causes, both yours to clear:
 
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.in www.yourdomain.in;
-    root /var/www/loom;
-    index index.html;
-    error_page 404 /404.html;
+1. **KYC not completed.** MilesWeb holds domain registrations for Indian
+   customers until identity verification is done. There is a **Complete KYC**
+   item in the client-area sidebar — start there.
+2. **An unpaid or unprocessed invoice** on the domain order. Check
+   **Invoices** in the sidebar.
 
-    location ~* \.(woff2|jpg|png|svg)$ { expires 1y; add_header Cache-Control "public, immutable"; }
-    location ~* \.(css|js)$           { expires 7d; }
-    location /                        { try_files $uri $uri/ =404; }
-}
-```
+If both look fine and it is still Pending after a few hours, open a ticket under
+**Support** and ask them why the registration has not been submitted. Until the
+status flips to Active and `whois` returns a record, the rest of this document
+cannot be carried out.
 
-Then `sudo nginx -t && sudo systemctl reload nginx`, and issue certificates for
-**both** names:
-
-```bash
-sudo certbot --nginx -d yourdomain.in -d www.yourdomain.in
-```
-
-### Netlify
-
-Drag this folder onto the Netlify dashboard, or:
-
-```bash
-npx netlify-cli deploy --prod --dir .
-```
-
-Then **Site settings → Domain management → Add custom domain**, and add both
-`yourdomain.in` and `www.yourdomain.in`. Netlify issues the certificate itself.
-`404.html` is picked up automatically.
-
-### GitHub Pages (where the old single-page version lives)
-
-This folder is already a git repo pointing at `kayp0911/loom-site`. Pushing
-replaces the current site at `kayp0911.github.io/loom-site`:
-
-```bash
-git add -A && git commit -m "Rebuild the LOOM site" && git push
-```
-
-`.nojekyll` is present so the `assets/` folder is served as-is. If you point a
-custom domain at Pages, add a `CNAME` file containing `www.yourdomain.in` —
-but note the caveat in section 3.
+> The domain being unregistered also means the name is not yet yours. If it
+> matters to the launch, treat it as urgent rather than assuming it is reserved.
 
 ---
 
-## 3. DNS, and the `www` requirement
+## 1. Upload the site (MilesWeb cPanel)
 
-BillDesk hard-codes a `www.` prefix, so **`www.yourdomain.in` must resolve**.
-The safe arrangement is: `www` is the real host, the bare domain redirects to it.
-That way both work and the BillDesk form always lands somewhere valid.
+1. Sign in at <https://my.milesweb.com> → **Hosting** → **Control Panel**. That
+   opens cPanel for the Premium plan.
+2. In cPanel, open **File Manager** → `public_html`.
+3. Delete the parking page if there is one (usually `default.html` or
+   `index.html` with MilesWeb branding).
+4. On your Mac, select the *contents* of `~/Desktop/LOOM_Website` — not the
+   folder itself — right-click → **Compress**. You get `Archive.zip`.
+5. Upload that zip into `public_html`, then select it and click **Extract**.
+6. Confirm the result is `public_html/index.html`, **not**
+   `public_html/LOOM_Website/index.html`. If it nested, move the files up a level
+   and delete the empty folder.
+7. Delete the zip afterwards.
 
-At your registrar's DNS panel:
+Skip `DEPLOY.md` and the `.git` folder — they do not need to be on the server.
+They do no harm if uploaded, but `DEPLOY.md` would be publicly readable.
 
-| Type    | Name   | Value                          | Notes |
-| ------- | ------ | ------------------------------ | ----- |
-| `A`     | `@`    | your server's IPv4             | shared hosting / VPS |
-| `CNAME` | `www`  | `yourdomain.in`                | shared hosting / VPS |
-
-For Netlify, use their values instead:
-
-| Type    | Name   | Value                          |
-| ------- | ------ | ------------------------------ |
-| `A`     | `@`    | `75.2.60.5`                    |
-| `CNAME` | `www`  | `your-site.netlify.app`        |
-
-For GitHub Pages:
-
-| Type    | Name   | Value                          |
-| ------- | ------ | ------------------------------ |
-| `CNAME` | `www`  | `kayp0911.github.io`           |
-| `A`     | `@`    | `185.199.108.153` (and .109, .110, .111) |
-
-Notes:
-
-- A `CNAME` cannot sit on the bare domain (`@`) under normal DNS rules. If your
-  registrar offers "ALIAS", "ANAME" or "CNAME flattening", that is the exception
-  and you can use it for `@`.
-- DNS changes take anywhere from a few minutes to a few hours. Check with
-  `dig www.yourdomain.in +short`.
-- **Get the certificate for both names.** A site that loads on the bare domain
-  but throws a certificate warning on `www` will still break the BillDesk flow.
-
-Verify when it is live:
+If you prefer the command line and your plan has SSH enabled:
 
 ```bash
-curl -sI https://www.yourdomain.in/ | head -1
-curl -sI https://yourdomain.in/ | head -1
-curl -sI https://www.yourdomain.in/privacy.html | head -1
+cd ~/Desktop/LOOM_Website
+rsync -av --delete ./ USER@server.milesweb.com:~/public_html/ \
+  --exclude DEPLOY.md --exclude .git --exclude .gitignore --exclude .DS_Store
 ```
 
-All three should return `200` (or a `301` to the `www` version for the second).
+(The exact SSH host and username are in cPanel under **SSH Access**.)
 
 ---
 
-## 4. The privacy policy URL for Google Play
+## 2. Point the domain at the hosting
 
-Play Console wants a stable, publicly reachable URL. Use:
+Once the domain goes Active, it needs to use MilesWeb's nameservers so the
+hosting account answers for it.
 
-```
-https://www.yourdomain.in/privacy.html
-```
+1. Client area → **Domains** → **My Domain** → **Manage** → **Nameservers**.
+2. Choose **Use default nameservers**, or enter the pair shown in your hosting
+   welcome email (they look like `ns1.milesweb.in` / `ns2.milesweb.in` — use the
+   ones MilesWeb gave you, not these from memory).
+3. In cPanel → **Domains**, make sure `loomstyleapp.com` is the primary domain on
+   the Premium plan. Right now the hosting account shows **no domain assigned**
+   (the services list displays a dash where the domain should be), so this step
+   is required, not optional. If you cannot set it yourself, a support ticket
+   asking them to assign `loomstyleapp.com` to the Premium plan will do it.
 
-Paste it into **Play Console → Policy → App content → Privacy policy**, and also
-into the Data safety form where it asks for a deletion URL — the policy page has
-an account-deletion section with the support address.
+Because the domain and hosting are with the same provider, you should not need
+to create A records by hand. If you ever move hosting, the record set is:
 
-The page is reachable without JavaScript and has no redirect in front of it,
-which is what Play's checker wants.
+| Type    | Name  | Value               |
+| ------- | ----- | ------------------- |
+| `A`     | `@`   | your server's IPv4  |
+| `CNAME` | `www` | `loomstyleapp.com`  |
 
 ---
 
-## 5. The early-access form
+## 3. The `www` requirement
+
+BillDesk hard-codes a `www.` prefix, so **`www.loomstyleapp.com` must resolve and
+must have a valid certificate**. A certificate warning on `www` breaks that flow
+just as surely as a missing DNS record.
+
+cPanel creates `www` as an alias of the primary domain automatically, so this
+usually works out of the box. Confirm it rather than assuming:
+
+```bash
+dig +short A www.loomstyleapp.com
+curl -sI https://www.loomstyleapp.com/ | head -1
+```
+
+Then make the bare domain redirect to `www`, so there is one canonical host and
+both spellings work. In cPanel → **Domains** → toggle **Force HTTPS Redirect**,
+then add a redirect: **Domains → Redirects**, permanent (301), from
+`loomstyleapp.com` to `https://www.loomstyleapp.com`, with "Only redirect with
+www" **unchecked** and "Wild Card Redirect" checked.
+
+If you would rather do it in `.htaccess`, put this at the top of
+`public_html/.htaccess`:
+
+```apache
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.loomstyleapp.com/$1 [R=301,L]
+
+ErrorDocument 404 /404.html
+```
+
+---
+
+## 4. SSL
+
+MilesWeb shared plans include a free Let's Encrypt certificate.
+
+cPanel → **SSL/TLS Status** → tick both `loomstyleapp.com` and
+`www.loomstyleapp.com` → **Run AutoSSL**.
+
+Issuance needs the domain to already resolve to the server, so do this *after*
+DNS has propagated, not before. Check with:
+
+```bash
+curl -sI https://www.loomstyleapp.com/ | head -1
+curl -sI https://loomstyleapp.com/ | head -1
+```
+
+The first should be `200`, the second a `301` to the www version.
+
+---
+
+## 5. Verify
+
+```bash
+for u in / /privacy.html /terms.html /support.html /nope; do
+  printf "%-16s %s\n" "$u" "$(curl -s -o /dev/null -w '%{http_code}' https://www.loomstyleapp.com$u)"
+done
+```
+
+Expect `200` for the first four and `404` for the last. Then open the site on a
+phone and check the menu button, and confirm the FAQ items expand.
+
+---
+
+## 6. The privacy policy URL for Google Play
+
+Once the site is live, use:
+
+```
+https://www.loomstyleapp.com/privacy.html
+```
+
+Paste it into **Play Console → Policy → App content → Privacy policy**, and into
+the Data safety form where it asks for an account-deletion URL — the policy page
+has a deletion section with the support address.
+
+The page needs no JavaScript and sits behind no redirect, which is what Play's
+checker wants. Note that the bare-domain redirect from section 3 means you should
+give Play the `www` form, not `loomstyleapp.com/privacy.html`.
+
+---
+
+## 7. The early-access form
 
 There is no backend, so the form does not silently swallow addresses. On submit
-it opens the visitor's email client with a message to `beamazestudio@gmail.com`
-and tells them plainly that nothing is sent until they send it.
+it opens the visitor's mail client with a message to `beamazestudio@gmail.com`
+and says plainly that nothing is sent until they send it.
 
-To collect sign-ups automatically instead, create a form on
+To collect sign-ups automatically, create a form on
 [Formspree](https://formspree.io) (or similar) and paste the endpoint into the
-`data-endpoint` attribute — in `index.html` and `support.html`:
+`data-endpoint` attribute in `index.html` and `support.html`:
 
 ```html
 <form class="signup" data-signup data-endpoint="https://formspree.io/f/xxxxxxxx" ...>
 ```
 
-The JavaScript switches to POSTing the address as soon as that attribute is not
-empty, shows a success state, and falls back to the email address if the request
-fails. Nothing else needs changing.
+The JavaScript switches to POSTing as soon as that attribute is non-empty, shows
+a success state, and falls back to the email address if the request fails.
+
+MilesWeb shared hosting can also send mail via PHP, if you would rather have a
+small `contact.php` handler. Say the word and I will write one — it is about
+thirty lines with a honeypot field for spam.
 
 ---
 
-## 6. Things worth revisiting
+## 8. Things worth revisiting
 
-- **`terms.html` has not been reviewed by a lawyer.** I wrote it to describe what
-  LOOM actually does and to avoid promising anything untrue, but it deliberately
+- **`terms.html` has not been reviewed by a lawyer.** It describes what LOOM
+  actually does and avoids promising anything untrue, but it deliberately
   contains no governing-law or dispute-resolution clause, because I do not know
-  which jurisdiction you want to name. Add one with proper advice before you go
-  public, especially if you are taking payments.
-- **The site says LOOM is in closed testing** and does not claim it is on Google
-  Play. Once the app is publicly published, update the hero note, the FAQ answer
+  which jurisdiction you want to name. Add one with proper advice before launch,
+  especially with payments involved.
+- **The site says LOOM is in closed testing** and never claims it is on Google
+  Play. When the app is publicly published, update the hero note, the FAQ answer
   "Can I download LOOM right now?", and the early-access section.
-- **The person in the screenshots is an AI-generated model.** The footer says so
-  on every page. Keep that line if you keep those images.
-- **`img/hero-model.jpg`** is the source photograph used for the app screenshots.
-  If you later shoot a real campaign image, it is the one file to swap.
+- **The person in the screenshots is an AI-generated model.** Every page's footer
+  says so. Keep that line while those images are in use.
+- **`img/hero-model.jpg`** is the source photograph behind the app screenshots.
+  If you shoot a real campaign image later, that is the one file to swap.
 
 ---
 
@@ -225,5 +241,4 @@ fails. Nothing else needs changing.
 cd ~/Desktop/LOOM_Website && python3 -m http.server 4321
 ```
 
-Then open <http://localhost:4321>. Opening `index.html` by double-clicking works
-too, but the fonts load more reliably over HTTP.
+Then open <http://localhost:4321>.

@@ -1,0 +1,38 @@
+# LOOM — Apache config for MilesWeb shared hosting (cPanel)
+
+# Canonical host: https://www.loomstyleapp.com
+# The www prefix is required — the BillDesk payment form hard-codes it — so the
+# bare domain and any plain-HTTP request are redirected here rather than served.
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.loomstyleapp.com/$1 [R=301,L]
+
+ErrorDocument 404 /404.html
+
+# Fonts and images are content-hashed by filename only when they change, so a
+# long cache is safe; CSS and JS are kept short so edits go live the same day.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2       "access plus 1 year"
+  ExpiresByType image/jpeg       "access plus 1 year"
+  ExpiresByType image/png        "access plus 1 year"
+  ExpiresByType text/css         "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html        "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Deployment notes are not web content.
+<FilesMatch "^(DEPLOY\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>

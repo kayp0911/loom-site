@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.YOUR-DOMAIN.in/sitemap.xml
+Sitemap: https://www.loomstyleapp.com/sitemap.xml
