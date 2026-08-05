@@ -4,146 +4,441 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOOM — AI Style Studio</title>
-<meta name="description" content="LOOM is an AI style studio. Add one photo and see yourself in outfits, hairstyles and accessories before you commit to them.">
-<link rel="icon" href="img/icon.jpg">
-<style>
-  :root{
-    --bg:#f3efe8; --bg2:#e7e0d6; --ink:#26221e; --muted:#7a7064;
-    --gold:#8a6b2f; --gold-soft:#e6d6b3; --card:#fbf9f5; --line:#ded5c8;
+<meta name="description" content="LOOM is an AI style studio for Android. Add one photo and see new looks on yourself — outfits, ethnic and occasion wear, hair and accessories — with a before/after comparison.">
+<link rel="canonical" href="https://www.YOUR-DOMAIN.in/">
+<meta name="theme-color" content="#f3efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LOOM">
+<meta property="og:title" content="LOOM — AI Style Studio">
+<meta property="og:description" content="Add one photo and see new looks on yourself before you wear them.">
+<meta property="og:url" content="https://www.YOUR-DOMAIN.in/">
+<meta property="og:image" content="https://www.YOUR-DOMAIN.in/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  /* Only opt into the hide-then-reveal animation if this browser can undo it. */
+  if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-reveal");
   }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:linear-gradient(180deg,var(--bg),var(--bg2));
-    color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
-  header{text-align:center;padding:64px 0 28px}
-  header img{width:88px;height:88px;border-radius:22px;box-shadow:0 10px 30px rgba(60,50,40,.18)}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,60px);margin:20px 0 6px;letter-spacing:.5px}
-  .tag{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:0 auto;max-width:34ch}
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:44px 0 8px}
-  .shots img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(60,50,40,.10)}
-  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;margin:26px 0}
-  h2{font-family:Georgia,serif;font-size:27px;margin:0 0 14px}
-  h3{font-size:17px;margin:24px 0 6px}
-  ul{margin:10px 0 0;padding-left:20px}
-  li{margin:6px 0}
-  a{color:var(--gold)}
-  .pill{display:inline-block;background:var(--gold-soft);color:#5d4a1f;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;margin-bottom:10px}
-  footer{text-align:center;color:var(--muted);font-size:14px;padding:34px 0 60px}
-  footer a{margin:0 9px}
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#17140f;--bg2:#0f0d0a;--ink:#f0ebe3;--muted:#a89c8c;--card:#1e1a15;--line:#332c23;--gold:#d8b978}
-  }
-</style>
+</script>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <img src="img/icon.jpg" alt="LOOM app icon">
-    <h1>LOOM</h1>
-    <p class="tag">Try on outfits, hairstyles and accessories with AI — from one photo.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" data-open="false">
+  <div class="shell nav__inner">
+    <a class="brand" href="/" aria-label="LOOM — home">
+      <img src="img/icon.png" alt="" width="34" height="34">
+      <span class="brand__name">LOOM<span class="brand__sub">AI STYLE STUDIO</span></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav__links" id="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#looks">Looks</a>
+      <a href="#credits">Credits</a>
+      <a href="support.html">Support</a>
+      <a class="btn btn--primary btn--sm" href="#early-access">Request early access</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="shell hero__grid">
+      <div>
+        <p class="eyebrow">Beamaze Studio · Android</p>
+        <h1>Your <em>AI</em><br>Style Studio</h1>
+        <p class="hero__lede">See new looks on yourself before you wear them. Add one photo, choose a style, and LOOM restyles it while keeping your face and your pose.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#early-access">Request early access <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero__note">LOOM is in closed testing on Android and is not yet publicly released. Ask for early access and we will let you know when it opens up.</p>
+      </div>
+
+      <div class="compo">
+        <div class="compo__plate">
+          <img src="img/hero-model.jpg" alt="A full-length studio photograph of the kind LOOM starts from" width="880" height="1203" fetchpriority="high">
+        </div>
+        <div class="compo__device">
+          <img src="img/device-05.jpg" alt="The LOOM app showing a before and after comparison of a generated look" width="560" height="1161" loading="lazy">
+        </div>
+        <span class="compo__chip">One photo in</span>
+      </div>
+    </div>
   </header>
 
-  <div class="shots">
-    <img src="img/result.jpg" alt="A generated look shown in the LOOM app">
-    <img src="img/compare.jpg" alt="Before and after comparison slider">
-    <img src="img/outfits.jpg" alt="Outfit selection screen">
-    <img src="img/looks.jpg" alt="Saved looks gallery">
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Hairstyles</span><span>Accessories</span><span>Cut out any item</span><span>Before / after</span>
+      </div>
+      <div class="marquee__group">
+        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Hairstyles</span><span>Accessories</span><span>Cut out any item</span><span>Before / after</span>
+      </div>
+    </div>
   </div>
 
-  <section>
-    <h2>What LOOM does</h2>
-    <p>Add one clear, full-length photo. Pick a look — curated outfits, ethnic and occasion wear,
-    hairstyles, accessories — or photograph any item you already own. LOOM restyles your photo
-    while keeping your face and pose, and shows you a before/after slider so you can see exactly
-    what changed.</p>
-    <p>Not quite right? Say what to change in your own words — “more formal”, “different shoes”,
-    “try a denim jacket” — and LOOM adjusts the look. Save the ones you like.</p>
-    <p>Generating a look uses credits. Credit packs are available in the app, and your balance
-    and history are always visible.</p>
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, one photo</h2>
+        <p class="lede">Everything starts from a single clear, full-length photo of you. You keep it, you can change it, and you can delete it.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step__shot">
+            <img src="img/device-01.jpg" alt="The LOOM studio screen with the current photo and style categories" width="560" height="1161" loading="lazy">
+          </div>
+          <p class="step__no">Add your photo</p>
+          <h3>Start with you</h3>
+          <p>Add one clear, full-length photo. It becomes your current look — the base every style is applied to.</p>
+        </article>
+
+        <article class="step reveal">
+          <div class="step__shot">
+            <img src="img/device-02.jpg" alt="The outfit studio showing categories and curated outfit collections" width="560" height="1161" loading="lazy">
+          </div>
+          <p class="step__no">Choose a style</p>
+          <h3>Pick or photograph</h3>
+          <p>Choose from curated outfits, ethnic and occasion wear, hair and accessories — or photograph an item you already own and tap it to cut it out.</p>
+        </article>
+
+        <article class="step reveal">
+          <div class="step__shot">
+            <img src="img/device-05.jpg" alt="A generated look with a before and after slider" width="560" height="1161" loading="lazy">
+          </div>
+          <p class="step__no">Generate &amp; compare</p>
+          <h3>See the change</h3>
+          <p>LOOM generates the look and shows it against your original with a before/after slider, so you can see exactly what changed.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section id="privacy">
-    <span class="pill">Privacy Policy</span>
-    <h2>Privacy Policy</h2>
-    <p><strong>Last updated:</strong> 4 August 2026</p>
-    <p>This policy explains what LOOM collects, why, and what control you have. LOOM is
-    operated by <strong>Beamaze Studio</strong> (“we”, “us”).</p>
+  <!-- ============ FEATURES ============ -->
+  <section class="section section--paper" id="features">
+    <div class="shell">
+      <div class="section__head section__head--wide reveal">
+        <p class="eyebrow">Inside the studio</p>
+        <h2>Built for people who care how it looks</h2>
+        <p class="lede">Not a filter. A studio you can direct — where every part of a look can be swapped, refined and kept.</p>
+      </div>
 
-    <h3>What we collect</h3>
-    <ul>
-      <li><strong>Photos you provide.</strong> The photo you add, and any item photos you take,
-      so we can generate your looks.</li>
-      <li><strong>Generated looks.</strong> The images LOOM produces for you, so they appear in
-      My Looks.</li>
-      <li><strong>Account information.</strong> When you sign in with Google we receive your
-      email address and a unique account identifier.</li>
-      <li><strong>Purchase records.</strong> When you buy a credit pack we record that the
-      purchase happened and the credits it granted. Payments are processed by Google Play —
-      <em>we never see or store your card details.</em></li>
-      <li><strong>Basic technical logs.</strong> Diagnostic records used to keep the service
-      running and to investigate errors.</li>
-    </ul>
+      <div class="features reveal">
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4a2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5l-9.5 5.5A2 2 0 0 0 7 23h18a2 2 0 0 0 .5-3.5L16 14"/>
+          </svg>
+          <h3>Outfit editor</h3>
+          <p>Change the whole look or one piece of it — jackets, tops, trousers, shoes. Full looks, ethnic wear, dresses and separates are organised by category.</p>
+        </div>
 
-    <h3>How we use it</h3>
-    <ul>
-      <li>Your photos are used <strong>only to generate your own looks</strong>. We do not sell
-      your photos, and we do not use them to advertise to you.</li>
-      <li>Account information is used to sign you in and to keep your looks and credit balance
-      attached to you.</li>
-      <li>Logs are used to operate, secure and debug the service.</li>
-    </ul>
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="7" r="3"/><circle cx="8" cy="25" r="3"/>
+            <path d="M10.5 8.8 26 24M10.5 23.2 26 8"/>
+          </svg>
+          <h3>Tap to cut out</h3>
+          <p>Photograph a garment on a rail or a shelf, tap the one item you want, and LOOM lifts it out of the photo. That cut-out runs on your phone.</p>
+        </div>
 
-    <h3>Processing on your device</h3>
-    <p>When you tap a single garment or accessory to cut it out of a photo, that cut-out is
-    performed <strong>on your phone</strong>. That step does not upload the photo.</p>
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3.5 18.4 11 26 13.4 18.4 15.8 16 23.4 13.6 15.8 6 13.4 13.6 11z"/>
+            <path d="M24.5 21.5 25.6 25l3.4 1.1-3.4 1.1-1.1 3.4-1.1-3.4-3.4-1.1 3.4-1.1z"/>
+          </svg>
+          <h3>AI styling</h3>
+          <p>Your face and pose are preserved while the clothing, hair or accessories are restyled — so the result still reads as you.</p>
+        </div>
 
-    <h3>Who else is involved</h3>
-    <p>To generate a look, your photo is sent to third-party AI image-processing providers that
-    process it on our behalf. We also use service providers for authentication, cloud storage,
-    hosting and purchase validation. These providers act on our instructions for the purposes
-    described above.</p>
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="5" width="24" height="22" rx="3"/><path d="M16 5v22"/>
+            <path d="M9.5 14.5 12 17l-2.5 2.5M22.5 14.5 20 17l2.5 2.5"/>
+          </svg>
+          <h3>Before / after</h3>
+          <p>Every result opens against your original photo with a slider you drag, so the difference is obvious rather than claimed.</p>
+        </div>
 
-    <h3>Keeping and deleting your data</h3>
-    <ul>
-      <li>Your photos and looks are kept so they remain available in the app.</li>
-      <li>You can delete individual looks in the app at any time.</li>
-      <li><strong>You can delete your account and your photos at any time</strong> from
-      Account settings, or by emailing us at the address below. Deleting your account removes
-      your photos and generated looks.</li>
-      <li>Records we must retain for legal, tax or fraud-prevention reasons — such as the fact
-      that a purchase occurred — may be kept for as long as the law requires.</li>
-    </ul>
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M27 18a4 4 0 0 1-4 4H12l-6 5V9a4 4 0 0 1 4-4h13a4 4 0 0 1 4 4z"/>
+            <path d="M11.5 13.5h9M11.5 17.5h5.5"/>
+          </svg>
+          <h3>Say what to change</h3>
+          <p>Not quite right? Ask in your own words — “more formal”, “different shoes”, “try a denim jacket” — and LOOM adjusts the look.</p>
+        </div>
 
-    <h3>Children</h3>
-    <p>LOOM is not directed at children and is not intended for use by anyone under 13.</p>
-
-    <h3>Your rights</h3>
-    <p>You can request access to, correction of, or deletion of your personal data by emailing
-    us. We will respond within a reasonable period.</p>
-
-    <h3>Changes</h3>
-    <p>If this policy changes materially we will update this page and revise the date above.</p>
-
-    <h3>Contact</h3>
-    <p>Questions, requests or data-deletion enquiries:
-    <a href="mailto:beamazestudio@gmail.com">beamazestudio@gmail.com</a></p>
+        <div class="feature">
+          <svg class="feature__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="6" width="10" height="9" rx="2"/><rect x="18" y="6" width="10" height="14" rx="2"/>
+            <rect x="4" y="19" width="10" height="7" rx="2"/><rect x="18" y="24" width="10" height="2" rx="1"/>
+          </svg>
+          <h3>Looks gallery</h3>
+          <p>Keep the ones you like. Saved looks live in My Looks with recents and favourites, and you can delete any of them.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Support</h2>
-    <p>Need help, found a bug, or want your data deleted? Email
-    <a href="mailto:beamazestudio@gmail.com">beamazestudio@gmail.com</a> and we will get back to you.</p>
+  <!-- ============ OUTFIT STUDIO BAND ============ -->
+  <section class="section" id="studio">
+    <div class="shell band reveal">
+      <div class="band__media">
+        <img src="img/look-oldmoney.jpg" alt="A styled look generated in LOOM — cream blazer, silk shirt and tailored trousers" width="640" height="868" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">The outfit studio</p>
+        <h2>Change one piece, or the whole look</h2>
+        <p class="lede">Swap a jacket without touching the trousers. Try the shoes you keep walking past. Put the lehenga on before the fitting, not after.</p>
+        <p class="lede">LOOM works category by category, so you can move from a full look down to a single accessory and back again without starting over.</p>
+        <ul class="tags">
+          <li>Full looks</li>
+          <li>Ethnic &amp; occasion</li>
+          <li>Dresses</li>
+          <li>Tops &amp; jackets</li>
+          <li>Trousers</li>
+          <li>Shoes</li>
+          <li>Hairstyles</li>
+          <li>Accessories</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shell band band--flip reveal">
+      <div class="band__media band__media--device">
+        <img src="img/device-03.jpg" alt="The LOOM cut-out screen, with a single garment detected in a photo" width="560" height="1161" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Anything you can photograph</p>
+        <h2>See something you like?</h2>
+        <p class="lede">Photograph a jacket on a rail, a dress on a hanger, a pair of shoes on a shelf. Tap the one item you want and LOOM lifts it out of the photo — no tracing, no masking.</p>
+        <p class="lede">That selection step runs on your phone. Nothing is uploaded until you ask for a look.</p>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <a href="#privacy">Privacy Policy</a>·<a href="mailto:beamazestudio@gmail.com">Support</a><br><br>
-    © 2026 Beamaze Studio
-  </footer>
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section class="section section--paper" id="compare">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow">Before / after</p>
+        <h2>Judge it against the real thing</h2>
+        <p class="lede">A styled photo is easy to admire on its own. LOOM puts it back next to where you started.</p>
+      </div>
 
-</div>
+      <div class="ba-wrap reveal">
+        <div class="ba">
+          <figure class="ba__pane" style="margin:0">
+            <img src="img/hero-model.jpg" alt="The original photo before any styling" width="880" height="1203" loading="lazy">
+            <figcaption class="ba__tag">Before</figcaption>
+          </figure>
+          <figure class="ba__pane" style="margin:0">
+            <img src="img/look-lehenga.jpg" alt="The same photo restyled into an embroidered wedding lehenga" width="640" height="868" loading="lazy">
+            <figcaption class="ba__tag">After</figcaption>
+          </figure>
+        </div>
+
+        <div class="ba__side">
+          <p class="lede">In the app the two sit in one frame under a slider you drag — pose, framing and face held steady so only the clothing moves.</p>
+          <div class="ba__device">
+            <img src="img/device-05.jpg" alt="The before and after slider as it appears in the LOOM app" width="560" height="1161" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOOKS GALLERY ============ -->
+  <section class="section" id="looks">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow">My Looks</p>
+        <h2>A wardrobe of the ones you kept</h2>
+        <p class="lede">Every look you save is filed away with the rest — recents, favourites, and nothing you did not choose to keep.</p>
+      </div>
+
+      <div class="gallery reveal">
+        <figure>
+          <img src="img/card-streetwear.jpg" alt="A saved look — denim jacket and cargo trousers" width="420" height="486" loading="lazy">
+          <figcaption>Full Look · Streetwear</figcaption>
+        </figure>
+        <figure>
+          <img src="img/card-lehenga.jpg" alt="A saved look — embroidered wedding lehenga" width="420" height="485" loading="lazy">
+          <figcaption>Ethnic · Wedding Lehenga</figcaption>
+        </figure>
+        <figure>
+          <img src="img/card-datenight.jpg" alt="A saved look — black top and jeans" width="420" height="485" loading="lazy">
+          <figcaption>Full Look · Date Night</figcaption>
+        </figure>
+        <figure>
+          <img src="img/card-oldmoney.jpg" alt="A saved look — cream blazer and tailored trousers" width="420" height="435" loading="lazy">
+          <figcaption>Full Look · Old Money</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDITS ============ -->
+  <section class="section section--paper" id="credits">
+    <div class="shell">
+      <div class="band band--flip reveal">
+        <div class="band__media band__media--device">
+          <img src="img/device-08.jpg" alt="The LOOM account screen showing the credit balance" width="560" height="1161" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow">Credits</p>
+          <h2>Pay for what you generate</h2>
+          <p class="lede">Generating a look uses credits. Credit packs are bought inside the app through Google Play, and your balance and history stay visible in your account.</p>
+          <div class="credits" style="margin-top:34px">
+            <div class="credit-card">
+              <h3><span class="dot" aria-hidden="true"></span>Nothing hidden</h3>
+              <p>Your remaining balance is on your profile, and each generation shows what it costs before you commit.</p>
+            </div>
+            <div class="credit-card">
+              <h3><span class="dot" aria-hidden="true"></span>Top up when you need to</h3>
+              <p>Buy another pack when you run low. Purchases are handled by Google Play — we never see your card details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="section" id="privacy-strip">
+    <div class="shell">
+      <div class="assure reveal">
+        <div>
+          <p class="eyebrow" style="color:var(--gold-bright)">Your photos</p>
+          <h2>You decide what stays</h2>
+          <p>Your photos are used to generate your own looks — nothing else. We do not sell them and we do not use them to advertise to you.</p>
+          <ul>
+            <li>Delete any saved look from inside the app.</li>
+            <li>Delete your account, your photos and your looks from Account settings, or by emailing us.</li>
+            <li>Cutting a single item out of a photo happens on your phone — that step does not upload the photo.</li>
+            <li>Payments go through Google Play. We never see or store your card details.</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn--ghost" href="privacy.html">Read the privacy policy <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--paper" id="faq">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you ask</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Can I download LOOM right now?</summary>
+          <p>Not yet. LOOM is on Android and is currently in closed testing, so it is not publicly listed. Request early access above and we will email you when that changes.</p>
+        </details>
+        <details>
+          <summary>What kind of photo works best?</summary>
+          <p>One clear, full-length photo of you, in reasonable light, with your whole outfit visible. The clearer the original, the more the result will look like you.</p>
+        </details>
+        <details>
+          <summary>Can I try clothes I already own, or saw in a shop?</summary>
+          <p>Yes. Photograph the item, tap it in the photo, and LOOM cuts it out and applies it to your look. That selection step runs on your phone.</p>
+        </details>
+        <details>
+          <summary>What does a generation cost?</summary>
+          <p>Each generated look uses credits from your balance. Credit packs are sold inside the app through Google Play, and current prices are shown there before you buy.</p>
+        </details>
+        <details>
+          <summary>Will the result be an exact preview of the real garment?</summary>
+          <p>No. LOOM produces a generated image, not a measurement. Fabric, fit and colour can differ from the physical item, so treat a look as a strong visual guide rather than a substitute for trying something on.</p>
+        </details>
+        <details>
+          <summary>How do I delete my data?</summary>
+          <p>Delete individual looks in the app, or delete your whole account and photos from Account settings. You can also email <a href="mailto:beamazestudio@gmail.com">beamazestudio@gmail.com</a> and we will handle it.</p>
+        </details>
+        <details>
+          <summary>Is LOOM available on iPhone?</summary>
+          <p>LOOM is an Android app today. We have nothing to announce about other platforms.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="early-access">
+    <div class="shell">
+      <p class="eyebrow reveal">Early access</p>
+      <h2 class="reveal">Start styling<br>with LOOM</h2>
+      <p class="lede reveal">Leave your email and we will let you know when LOOM opens beyond closed testing.</p>
+
+      <form class="signup reveal" data-signup data-endpoint="" aria-describedby="signup-msg" novalidate>
+        <label for="signup-email" class="skip">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Request access</button>
+      </form>
+      <p class="form-msg reveal" id="signup-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="LOOM — home">
+          <img src="img/icon.png" alt="" width="34" height="34">
+          <span class="brand__name">LOOM<span class="brand__sub">AI STYLE STUDIO</span></span>
+        </a>
+        <p class="footer__blurb">An AI style studio for Android, made by Beamaze Studio. See new looks on yourself before you wear them.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#looks">Looks gallery</a></li>
+          <li><a href="#credits">Credits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="mailto:beamazestudio@gmail.com">beamazestudio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© <span data-year>2026</span> Beamaze Studio. All rights reserved.</span>
+      <span>Images shown are app screenshots. The person pictured is an AI-generated model, not a real user.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
