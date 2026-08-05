@@ -117,6 +117,58 @@
     });
   });
 
+  /* ---- scroll spy ----
+     Marks the nav link for whichever section the reader is currently in.
+     Deliberately not driven by requestAnimationFrame: rAF is suspended in a
+     background tab, which would leave the highlight stuck on a stale section.
+     Offsets are cached so the scroll handler only reads layout after a resize. */
+  (function () {
+    if (!nav) return;
+
+    var links = [].slice.call(nav.querySelectorAll('.nav__links a[href*="#"]'))
+      .filter(function (a) { return !a.classList.contains("btn"); })
+      .map(function (a) {
+        var id = (a.getAttribute("href") || "").split("#")[1];
+        var section = id ? document.getElementById(id) : null;
+        return section ? { link: a, section: section, top: 0 } : null;
+      })
+      .filter(Boolean);
+
+    if (!links.length) return;
+
+    var current = null;
+
+    var measure = function () {
+      var offset = (nav.offsetHeight || 72) + 40;
+      links.forEach(function (item) { item.top = item.section.offsetTop - offset; });
+    };
+
+    var update = function () {
+      var y = window.scrollY;
+      var active = null;
+
+      links.forEach(function (item) { if (item.top <= y) active = item; });
+
+      // at the very bottom the last section wins even if it is too short to reach
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 2) {
+        active = links[links.length - 1];
+      }
+
+      if (active === current) return;
+      if (current) current.link.removeAttribute("aria-current");
+      if (active) active.link.setAttribute("aria-current", "true");
+      current = active;
+    };
+
+    var remeasure = function () { measure(); update(); };
+
+    measure();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", remeasure, { passive: true });
+    window.addEventListener("load", remeasure);
+  })();
+
   /* ---- footer year ---- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
