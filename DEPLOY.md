@@ -58,23 +58,6 @@ below can be carried out.
 > The domain being unregistered also means the name is not yet yours. If it
 > matters to the launch, treat it as urgent rather than assuming it is reserved.
 
-### Interim: GitHub Pages
-
-While the domain is pending, this same site is published at
-<https://kayp0911.github.io/loom-site/> from the `main` branch of
-`kayp0911/loom-site`. That gives a working privacy-policy URL for Google Play:
-
-```
-https://kayp0911.github.io/loom-site/privacy.html
-```
-
-Play lets you change the privacy policy URL later, so it is fine to use this now
-and swap to `https://www.loomstyleapp.com/privacy.html` once DNS is live.
-
-All internal links are relative, so the pages work both under the
-`/loom-site/` subpath and at a domain root. `404.html` is self-contained and
-detects which of the two it is running under.
-
 ---
 
 ## 1. Upload the site (MilesWeb cPanel)
@@ -260,6 +243,11 @@ thirty lines with a honeypot field for spam.
   says so. Keep that line while those images are in use.
 - **`img/hero-model.jpg`** is the source photograph behind the app screenshots.
   If you shoot a real campaign image later, that is the one file to swap.
+- **The GitHub Pages mirror was retired on 14 August 2026**, once
+  loomstyleapp.com was serving everything. Pages is disabled on
+  `kayp0911/loom-site`; the repository itself is kept, because it is the
+  version history and the only off-machine copy of this site. Re-enable it
+  under Settings → Pages if you ever want the fallback back.
 
 ---
 

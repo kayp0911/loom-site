@@ -12,13 +12,15 @@
 <style>
   :root {
     --cream: #f3efe8; --cream-deep: #eae3d8; --ink: #1d1916;
-    --ink-soft: #4a423a; --taupe: #7c7266; --gold: #8a6b2f;
+    --ink-soft: #4a423a; --taupe: #6d655a; --gold: #8a6b2f;
+    --gold-ink: #7d612b; --on-gold: #ffffff;
     --line: rgba(29, 25, 22, 0.12);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --cream: #131110; --cream-deep: #0d0b0a; --ink: #f2ece3;
       --ink-soft: #c8bfb2; --taupe: #9c9285; --gold: #d8b978;
+      --gold-ink: #d8b978; --on-gold: #1d1916;
       --line: rgba(242, 236, 227, 0.14);
     }
   }
@@ -36,7 +38,7 @@
   main { display: grid; place-content: center; text-align: center; padding: 64px 24px; }
   .eyebrow {
     font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
-    text-transform: uppercase; color: var(--gold); margin: 0 0 20px;
+    text-transform: uppercase; color: var(--gold-ink); margin: 0 0 20px;
   }
   h1 {
     font-family: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -52,7 +54,7 @@
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .btn--primary { background: var(--ink); color: var(--cream); }
-  .btn--primary:hover { background: var(--gold); color: #fff; }
+  .btn--primary:hover { background: var(--gold); color: var(--on-gold); }
   .btn--ghost { border-color: var(--line); color: var(--ink); }
   .btn--ghost:hover { border-color: var(--ink); }
   footer {
@@ -71,34 +73,21 @@
   <h1>This look does<br>not exist</h1>
   <p>The page you were after has moved, or was never here.</p>
   <div class="row">
-    <a class="btn btn--primary" data-rel="index.html" href="/">Back to LOOM</a>
-    <a class="btn btn--ghost" data-rel="support.html" href="/support.html">Support</a>
+    <a class="btn btn--primary" href="/">Back to LOOM</a>
+    <a class="btn btn--ghost" href="/support.html">Support</a>
   </div>
 </main>
 
 <footer>
   <span>© <span data-year>2026</span> Beamaze Studio</span>
   <span>
-    <a data-rel="privacy.html" href="/privacy.html">Privacy</a> ·
-    <a data-rel="terms.html" href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
   </span>
 </footer>
 
 <script>
-  /* Links default to the site root, which is correct on the live domain. When the
-     site is served from a subpath (a GitHub Pages project site), rewrite them to
-     that base instead. */
   (function () {
-    var parts = location.pathname.split("/").filter(Boolean);
-    var base = "/";
-    if (location.hostname.endsWith("github.io") && parts.length) {
-      base = "/" + parts[0] + "/";
-    }
-    if (base !== "/") {
-      document.querySelectorAll("[data-rel]").forEach(function (a) {
-        a.setAttribute("href", base + a.getAttribute("data-rel"));
-      });
-    }
     document.querySelectorAll("[data-year]").forEach(function (el) {
       el.textContent = String(new Date().getFullYear());
     });
