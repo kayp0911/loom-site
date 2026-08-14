@@ -42,7 +42,7 @@
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <div class="nav__links" id="nav-links">
       <a href="#how">How it works</a>
-      <a href="#features">Features</a>
+      <a href="#tools">Tools</a>
       <a href="#looks">Looks</a>
       <a href="#credits">Credits</a>
       <a href="support.html">Support</a>
@@ -68,10 +68,10 @@
       </div>
 
       <div class="compo">
-        <div class="compo__plate">
+        <div class="compo__plate" data-parallax="-0.05">
           <img src="img/hero-model.jpg" alt="A full-length studio photograph of the kind LOOM starts from" width="880" height="1203" fetchpriority="high">
         </div>
-        <div class="compo__device">
+        <div class="compo__device" data-parallax="0.07">
           <img src="img/device-05.jpg" alt="The LOOM app showing a before and after comparison of a generated look" width="560" height="1161" loading="lazy">
         </div>
         <span class="compo__chip">One photo in</span>
@@ -83,49 +83,115 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
       <div class="marquee__group">
-        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Hairstyles</span><span>Accessories</span><span>Cut out any item</span><span>Before / after</span>
+        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Headshots</span><span>Hairstyles</span><span>Accessories</span><span>Half body to full</span><span>HD enhance</span><span>New backdrops</span><span>Cut out any item</span><span>Before / after</span>
       </div>
       <div class="marquee__group">
-        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Hairstyles</span><span>Accessories</span><span>Cut out any item</span><span>Before / after</span>
+        <span>Outfits</span><span>Ethnic &amp; occasion wear</span><span>Headshots</span><span>Hairstyles</span><span>Accessories</span><span>Half body to full</span><span>HD enhance</span><span>New backdrops</span><span>Cut out any item</span><span>Before / after</span>
       </div>
     </div>
   </div>
 
-  <!-- ============ HOW IT WORKS ============ -->
+  <!-- ============ HOW IT WORKS (pinned) ============ -->
   <section class="section" id="how">
     <div class="shell">
       <div class="section__head reveal">
         <p class="eyebrow">How it works</p>
         <h2>Three steps, one photo</h2>
-        <p class="lede">Everything starts from a single clear, full-length photo of you. You keep it, you can change it, and you can delete it.</p>
+        <p class="lede">Everything starts from a single clear photo of you. You keep it, you can change it, and you can delete it.</p>
       </div>
 
-      <div class="steps">
-        <article class="step reveal">
-          <div class="step__shot">
-            <img src="img/device-01.jpg" alt="The LOOM studio screen with the current photo and style categories" width="560" height="1161" loading="lazy">
+      <div class="pin" data-pin>
+        <div class="pin__grid">
+          <div class="pin__sticky">
+            <div class="pin__media">
+              <img src="img/device-01.jpg" alt="The LOOM studio screen with the current photo and style categories" data-active="true" loading="lazy">
+              <img src="img/device-02.jpg" alt="The outfit studio showing categories and curated collections" data-active="false" loading="lazy">
+              <img src="img/device-05.jpg" alt="A generated look with a before and after slider" data-active="false" loading="lazy">
+            </div>
           </div>
-          <p class="step__no">Add your photo</p>
-          <h3>Start with you</h3>
-          <p>Add one clear, full-length photo. It becomes your current look — the base every style is applied to.</p>
-        </article>
 
-        <article class="step reveal">
-          <div class="step__shot">
-            <img src="img/device-02.jpg" alt="The outfit studio showing categories and curated outfit collections" width="560" height="1161" loading="lazy">
-          </div>
-          <p class="step__no">Choose a style</p>
-          <h3>Pick or photograph</h3>
-          <p>Choose from curated outfits, ethnic and occasion wear, hair and accessories — or photograph an item you already own and tap it to cut it out.</p>
-        </article>
+          <div class="pin__steps">
+            <article class="pin__step" data-active="true">
+              <p class="pin__no">Step one</p>
+              <h3>Start with you</h3>
+              <p class="lede">Add one clear photo. It becomes your current look — the base every style is applied to. If it is only half length, the Full Body tool extends it.</p>
+            </article>
 
-        <article class="step reveal">
-          <div class="step__shot">
-            <img src="img/device-05.jpg" alt="A generated look with a before and after slider" width="560" height="1161" loading="lazy">
+            <article class="pin__step">
+              <p class="pin__no">Step two</p>
+              <h3>Pick, photograph or describe</h3>
+              <p class="lede">Choose from curated outfits, ethnic and occasion wear, hair and accessories. Photograph an item you already own and tap it to cut it out. Or describe what you want in your own words.</p>
+            </article>
+
+            <article class="pin__step">
+              <p class="pin__no">Step three</p>
+              <h3>Generate and compare</h3>
+              <p class="lede">LOOM generates the look and shows it against your original with a slider you drag, so you can see exactly what changed.</p>
+            </article>
           </div>
-          <p class="step__no">Generate &amp; compare</p>
-          <h3>See the change</h3>
-          <p>LOOM generates the look and shows it against your original with a before/after slider, so you can see exactly what changed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="section section--paper" id="tools">
+    <div class="shell">
+      <div class="section__head section__head--wide reveal">
+        <p class="eyebrow">More tools</p>
+        <h2>Seven ways to fix a photo<br>before you style it</h2>
+        <p class="lede">Styling is only half of it. These sit alongside the outfit studio and work on whatever photo you have — each one costs a single credit.</p>
+      </div>
+
+      <div class="tools reveal">
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="5"/><path d="M6.5 27a9.5 9.5 0 0 1 19 0"/></svg>
+          <h3>Headshot</h3>
+          <p class="tool__sub">Studio portrait</p>
+          <p>Turn a photo of you into a studio portrait. Corporate, creative, boutique or matrimonial styles.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="6" r="2.6"/><path d="M16 9v9m0 0-4.5 8M16 18l4.5 8M8 13h16"/></svg>
+          <h3>Full Body</h3>
+          <p class="tool__sub">Half → full photo</p>
+          <p>A half-length photo extended into a full-length one, so a cropped shot still works as a base.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 20 6l6 6L12 26H6z"/><path d="M17 9l6 6"/></svg>
+          <h3>Cleanup</h3>
+          <p class="tool__sub">Remove clutter</p>
+          <p>Clears distractions from the background of a photo, leaving you as you were.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v5m0 14v5M4 16h5m14 0h5M8 8l3.5 3.5M20.5 20.5 24 24M24 8l-3.5 3.5M11.5 20.5 8 24"/><circle cx="16" cy="16" r="3.5"/></svg>
+          <h3>Enhance</h3>
+          <p class="tool__sub">HD, sharper detail</p>
+          <p>Rebuilds a photo at higher resolution with sharper detail, and saves it to your gallery.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4.5 18.4 11.6 26 14l-7.6 2.4L16 23.5l-2.4-7.1L6 14l7.6-2.4z"/><path d="M24.5 22l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>
+          <h3>Dream</h3>
+          <p class="tool__sub">Describe, then wear</p>
+          <p>Describe a garment in your own words and LOOM makes it, then puts it on you.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"/><circle cx="11" cy="13.5" r="2"/><path d="M4 21l7-6 6 5 4-3 7 6"/></svg>
+          <h3>Scenes</h3>
+          <p class="tool__sub">New backdrop</p>
+          <p>Moves you to a different setting — a beach at sunset, an autumn park — keeping you unchanged.</p>
+        </article>
+        <article class="tool">
+          <span class="tool__cost">1 credit</span>
+          <svg class="tool__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h22l-1.5-5.5h-19z"/><path d="M7 12v13h18V12"/><path d="M13 25v-7h6v7"/></svg>
+          <h3>Boutique</h3>
+          <p class="tool__sub">Garment on a model</p>
+          <p>Photograph a garment on its own and see it worn by a model, for a clean product shot.</p>
         </article>
       </div>
     </div>
@@ -244,20 +310,19 @@
       </div>
 
       <div class="ba-wrap reveal">
-        <div class="ba">
-          <figure class="ba__pane" style="margin:0">
-            <img src="img/hero-model.jpg" alt="The original photo before any styling" width="880" height="1203" loading="lazy">
-            <figcaption class="ba__tag">Before</figcaption>
-          </figure>
-          <figure class="ba__pane" style="margin:0">
-            <img src="img/look-lehenga.jpg" alt="The same photo restyled into an embroidered wedding lehenga" width="640" height="868" loading="lazy">
-            <figcaption class="ba__tag">After</figcaption>
-          </figure>
+        <div class="reveal-slider" data-reveal-slider tabindex="0" role="slider"
+             aria-label="Drag to compare the original photo with the generated look"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img class="reveal-slider__before" src="img/ba-before.jpg" alt="The original photo, before styling" width="620" height="712" loading="lazy">
+          <img class="reveal-slider__after" src="img/ba-after.jpg" alt="The same photo restyled into a cream blazer, silk shirt and tailored trousers" width="620" height="718" loading="lazy">
+          <span class="reveal-slider__tag reveal-slider__tag--before">Before</span>
+          <span class="reveal-slider__tag reveal-slider__tag--after">After</span>
+          <span class="reveal-slider__handle" aria-hidden="true"><span class="reveal-slider__grip">&#9664;&#9654;</span></span>
         </div>
 
         <div class="ba__side">
-          <p class="lede">In the app the two sit in one frame under a slider you drag — pose, framing and face held steady so only the clothing moves.</p>
-          <div class="ba__device">
+          <p class="lede">Drag the handle. Pose, framing and face hold steady — only the clothing changes. It is the same comparison the app gives you on every result.</p>
+          <div class="ba__device" data-parallax="0.04">
             <img src="img/device-05.jpg" alt="The before and after slider as it appears in the LOOM app" width="560" height="1161" loading="lazy">
           </div>
         </div>
@@ -305,15 +370,15 @@
         <div>
           <p class="eyebrow">Credits</p>
           <h2>Pay for what you generate</h2>
-          <p class="lede">Generating a look uses credits. Credit packs are bought inside the app through Google Play, and your balance and history stay visible in your account.</p>
+          <p class="lede">Generating a look uses credits. You can buy them a pack at a time, or subscribe to LOOM Pro for a monthly refill. Everything goes through Google Play, and your balance and history stay visible in your account.</p>
           <div class="credits" style="margin-top:34px">
             <div class="credit-card">
-              <h3><span class="dot" aria-hidden="true"></span>Nothing hidden</h3>
-              <p>Your remaining balance is on your profile, and each generation shows what it costs before you commit.</p>
+              <h3><span class="dot" aria-hidden="true"></span>Pay per generation</h3>
+              <p>A styled look costs one credit on Fast Style, or two on Studio quality. Each of the seven tools costs one. The price is shown before you commit, and your balance sits on your profile.</p>
             </div>
             <div class="credit-card">
-              <h3><span class="dot" aria-hidden="true"></span>Top up when you need to</h3>
-              <p>Buy another pack when you run low. Purchases are handled by Google Play — we never see your card details.</p>
+              <h3><span class="dot" aria-hidden="true"></span>Packs, or LOOM Pro</h3>
+              <p>Buy a credit pack whenever you run low. Or take LOOM Pro, a monthly membership that refills 60 credits every month. Both are handled by Google Play — we never see your card details.</p>
             </div>
           </div>
         </div>
@@ -366,7 +431,17 @@
         </details>
         <details>
           <summary>What does a generation cost?</summary>
-          <p>Each generated look uses credits from your balance. Credit packs are sold inside the app through Google Play, and current prices are shown there before you buy.</p>
+          <p>A styled look costs one credit on Fast Style, or two on Studio quality. Each of the seven tools — Headshot, Full Body, Cleanup, Enhance, Dream, Scenes and Boutique — costs one credit. Current prices for credits are shown inside the app before you buy.</p>
+        </details>
+
+        <details>
+          <summary>Is there a subscription?</summary>
+          <p>There is one, and it is optional. LOOM Pro is a monthly membership that refills 60 credits each month. You can also just buy credit packs as one-off purchases and never subscribe. Pro renews through Google Play, and you cancel it there — see <a href="refunds.html">Refunds &amp; Cancellations</a>.</p>
+        </details>
+
+        <details>
+          <summary>My photo is only half length. Can I still use it?</summary>
+          <p>Yes. The Full Body tool extends a half-length photo into a full-length one, and the result becomes your staged photo so you can style it as normal.</p>
         </details>
         <details>
           <summary>Will the result be an exact preview of the real garment?</summary>
@@ -397,6 +472,42 @@
         <button class="btn btn--gold" type="submit">Request access</button>
       </form>
       <p class="form-msg reveal" id="signup-msg" role="status" aria-live="polite"></p>
+
+      <!-- STORE LINKS ------------------------------------------------------
+           Not live on either store yet, so these are stated as "coming to"
+           rather than "available on", and they do not link anywhere.
+
+           WHEN LOOM IS PUBLISHED, for each button below:
+             1. change  <span class="store__top">Coming to</span>
+                    to  <span class="store__top">Get it on</span>   (Play)
+                    or  <span class="store__top">Download on the</span>  (Apple)
+             2. replace the <span class="store"> wrapper with
+                    <a class="store" href="PASTE_STORE_URL_HERE">
+                and drop the aria-disabled attribute.
+           Play URL will be:  https://play.google.com/store/apps/details?id=com.aistylestudio.app
+      -------------------------------------------------------------------- -->
+      <div class="stores reveal">
+        <span class="store" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2.8v18.4a1 1 0 0 0 1.5.86l14-9.2a1 1 0 0 0 0-1.72l-14-9.2A1 1 0 0 0 4 2.8z"/>
+          </svg>
+          <span class="store__txt">
+            <span class="store__top">Coming to</span>
+            <span class="store__name">Google Play</span>
+          </span>
+        </span>
+
+        <span class="store" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7c1.2 0 1.9-1.1 2.6-2.2.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.1-.8-2.1-3.5zM14.2 5.9c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2z"/>
+          </svg>
+          <span class="store__txt">
+            <span class="store__top">Coming to</span>
+            <span class="store__name">the App Store</span>
+          </span>
+        </span>
+      </div>
+
     </div>
   </section>
 

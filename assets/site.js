@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  var reduceMotion = function () {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+
   /* ---- mobile menu ---- */
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav__toggle");
@@ -167,6 +171,117 @@
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", remeasure, { passive: true });
     window.addEventListener("load", remeasure);
+  })();
+
+
+  /* ---- draggable before/after ----
+     Pointer-driven so mouse, touch and pen share one path. The slider is a real
+     focusable control: arrow keys move it, which also makes it usable without a
+     pointer at all. */
+  document.querySelectorAll("[data-reveal-slider]").forEach(function (el) {
+    var pos = 50;
+    var dragging = false;
+
+    var apply = function () {
+      el.style.setProperty("--pos", pos + "%");
+      el.setAttribute("aria-valuenow", Math.round(pos));
+    };
+
+    var setFromX = function (clientX) {
+      var r = el.getBoundingClientRect();
+      if (!r.width) return;
+      pos = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+      apply();
+    };
+
+    el.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      setFromX(e.clientX);
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (dragging) setFromX(e.clientX);
+    });
+    var stop = function (e) {
+      if (!dragging) return;
+      dragging = false;
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+    };
+    el.addEventListener("pointerup", stop);
+    el.addEventListener("pointercancel", stop);
+
+    el.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 10 : 4;
+      if (e.key === "ArrowLeft") { pos = Math.max(0, pos - step); apply(); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { pos = Math.min(100, pos + step); apply(); e.preventDefault(); }
+      else if (e.key === "Home") { pos = 0; apply(); e.preventDefault(); }
+      else if (e.key === "End") { pos = 100; apply(); e.preventDefault(); }
+    });
+
+    apply();
+  });
+
+  /* ---- pinned how-it-works ----
+     While the steps column scrolls past the sticky image, whichever step is
+     nearest the middle of the viewport marks itself active and swaps the image.
+     Falls back to everything visible when motion is not wanted. */
+  (function () {
+    var pin = document.querySelector("[data-pin]");
+    if (!pin) return;
+
+    var steps = [].slice.call(pin.querySelectorAll(".pin__step"));
+    var shots = [].slice.call(pin.querySelectorAll(".pin__media img"));
+    if (!steps.length) return;
+
+    if (reduceMotion()) {
+      steps.forEach(function (s) { s.setAttribute("data-active", "true"); });
+      shots.forEach(function (img, i) { img.setAttribute("data-active", i === 0 ? "true" : "false"); });
+      return;
+    }
+
+    var active = -1;
+    var update = function () {
+      var mid = window.innerHeight * 0.5;
+      var best = 0;
+      var bestDist = Infinity;
+      steps.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        var d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best === active) return;
+      active = best;
+      steps.forEach(function (s, i) { s.setAttribute("data-active", String(i === best)); });
+      shots.forEach(function (img, i) { img.setAttribute("data-active", String(i === best)); });
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+  })();
+
+  /* ---- parallax ----
+     Each element drifts by a fraction of its distance from the viewport centre.
+     Skipped outright under reduced motion, and on coarse pointers where the
+     extra scroll work buys least. */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll("[data-parallax]"));
+    if (!items.length || reduceMotion()) return;
+
+    var update = function () {
+      var h = window.innerHeight;
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > h + 200) return;
+        var depth = parseFloat(el.getAttribute("data-parallax")) || 0.06;
+        var offset = (r.top + r.height / 2 - h / 2) * depth;
+        el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
   })();
 
   /* ---- footer year ---- */

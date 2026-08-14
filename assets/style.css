@@ -1074,3 +1074,232 @@ p { margin: 0; text-wrap: pretty; }
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   TOOLS — the seven one-credit tools from More tools
+   ============================================================ */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 46px;
+}
+.tool {
+  background: var(--bg);
+  padding: 34px 30px 32px;
+  position: relative;
+  transition: background 0.35s ease;
+}
+.tool:hover { background: var(--paper); }
+.tool__icon {
+  width: 30px; height: 30px;
+  color: var(--gold-bright);
+  margin-bottom: 20px;
+  display: block;
+}
+.tool h3 {
+  font-family: var(--sans);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  margin: 0 0 3px;
+}
+.tool__sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 13px;
+}
+.tool p { font-size: 14.5px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+.tool__cost {
+  position: absolute;
+  top: 30px; right: 28px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+/* ============================================================
+   DRAGGABLE BEFORE / AFTER
+   ============================================================ */
+.reveal-slider {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  aspect-ratio: 4 / 5;
+  max-width: 620px;
+  margin: 0 auto;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+}
+.reveal-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* the "after" pane is clipped from the left, so dragging wipes it across */
+.reveal-slider__after {
+  clip-path: inset(0 0 0 var(--pos, 50%));
+}
+.reveal-slider__handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.reveal-slider__grip {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  color: #1d1916;
+  font-size: 15px;
+  letter-spacing: -0.08em;
+}
+.reveal-slider__tag {
+  position: absolute;
+  bottom: 16px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.reveal-slider__tag--before { left: 16px; }
+.reveal-slider__tag--after { right: 16px; }
+.reveal-slider:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* ============================================================
+   PINNED HOW-IT-WORKS
+   ============================================================ */
+.pin { position: relative; }
+@media (min-width: 900px) {
+  .pin__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .pin__sticky {
+    position: sticky;
+    top: 128px;
+    align-self: start;
+  }
+  .pin__steps { display: grid; gap: 120px; padding: 40px 0 160px; }
+}
+.pin__step { transition: opacity 0.5s ease, transform 0.5s ease; }
+@media (min-width: 900px) {
+  .pin__step { opacity: 0.32; }
+  .pin__step[data-active="true"] { opacity: 1; }
+}
+.pin__no {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.pin__media {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+.pin__media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.pin__media img[data-active="true"] { opacity: 1; }
+
+/* ============================================================
+   PARALLAX — transform driven, only when motion is welcome
+   ============================================================ */
+[data-parallax] { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] { transform: none !important; }
+  .pin__step { opacity: 1 !important; }
+  .pin__media img { transition: none; }
+}
+
+/* ============================================================
+   STORE BUTTONS
+   Deliberately styled as our own, not as replicas of the official
+   Google Play / App Store badges — those are trademarked artwork with
+   their own placement rules, and we cannot ship them from here.
+   ============================================================ */
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 34px;
+}
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 24px 13px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.18s ease;
+}
+.store:hover { border-color: var(--ink); }
+.store:active { transform: translateY(1px); }
+.store svg { width: 22px; height: 22px; flex: none; color: var(--gold-bright); }
+.store__txt { display: grid; line-height: 1.25; text-align: left; }
+.store__top {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.store__name { font-family: var(--sans); font-size: 15.5px; font-weight: 500; }
+
+/* not yet linked — reads as a statement, not a broken button */
+.store[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.62;
+}
+.store[aria-disabled="true"]:hover { border-color: var(--line); }
